@@ -1,56 +1,165 @@
 # CollabDocs
 
-A small collaborative document editor built with React, Express, TypeScript, TypeORM, and MySQL.
+**CollabDocs** is a lightweight collaborative document editor inspired by Google Docs. It allows users to create, edit, save, import, and share documents through a simple web interface.
+
+Built using React, TypeScript, Node.js, Express, TypeORM, and MySQL-compatible TiDB.
+
+## Live Demo
+
+- **Frontend:** https://doccolla.netlify.app
+- **Backend API:** https://collabdocs-1w8q.onrender.com
+- **API Health Check:** https://collabdocs-1w8q.onrender.com/api/health
 
 ## Features
 
-- Register and sign in with email and password. The API stores a bcrypt password hash; it never stores the readable password.
-- Create, rename, edit, save, and reopen documents with bold, italic, underline, headings, and lists.
-- Import `.txt`, `.md`, or `.docx` files (up to 5 MB) as editable documents.
-- Share owned documents with registered users as viewers or editors.
-- Keep documents and sharing records in MySQL.
+- User registration and login with email and password.
+- Secure password hashing using bcrypt.
+- Create, rename, edit, save, and reopen documents.
+- Rich text editing with bold, italic, underline, headings, and lists.
+- Import `.txt`, `.md`, and `.docx` files (up to 5 MB).
+- Share documents with registered users.
+- Viewer and editor permissions.
+- Separate sections for owned and shared documents.
+- JWT-based authentication and protected API routes.
+- Persistent document and user data storage.
+- Automatic saving with a short debounce and manual Save option.
 
-## Run locally
+## Technology Stack
 
-Requirements: Node.js, npm, and a running MySQL server.
+**Frontend**
+- React.js
+- TypeScript
+- React Router
+- TipTap Editor
+- Axios
+- CSS
 
-1. Create a MySQL database (default name: `collabdocs`).
-2. In `backend`, copy `.env.example` to `.env` and fill in the MySQL credentials and a private `JWT_SECRET`.
-3. Install and start the API:
+**Backend**
+- Node.js
+- Express.js
+- TypeScript
+- TypeORM
+- JWT Authentication
+- Multer
+- Mammoth
 
-   ```sh
-   cd backend
-   npm install
-   npm run dev
-   ```
+**Database**
+- TiDB (MySQL compatible)
 
-   In development, TypeORM synchronizes the entity schema. For production, use a reviewed migration before starting with `NODE_ENV=production`.
+**Deployment**
+- Netlify – Frontend
+- Render – Backend API
+- TiDB Cloud – Database
 
-4. In another terminal, install and start the frontend:
+## Run Locally
 
-   ```sh
-   cd frontend
-   npm install
-   npm run dev
-   ```
+### Prerequisites
+- Node.js and npm
+- MySQL-compatible database
 
-   The frontend defaults to `http://localhost:5000/api`. To use another API origin, set `VITE_API_URL` in `frontend/.env` to the origin only (for example, `https://api.example.com`). Set the backend `FRONTEND_URL` to the frontend origin for CORS.
+### 1. Clone the repository
 
-5. Open the Vite URL (normally `http://localhost:5173`) and register an account. Registration signs the user in automatically. A user must know the password they registered with; password hashes cannot be converted back to passwords.
+```bash
+git clone https://github.com/MeBhumika/collabdocs.git
+cd collabdocs
+```
 
-## Check the code
+### 2. Setup Backend
 
-From `backend`, run `npm test` for the automated import-format test and `npm run build` to compile the API. From `frontend`, run `npm run build` to type-check and build the client.
+```bash
+cd backend
+npm install
+```
 
-## Sharing walkthrough
+Create a `.env` file using `.env.example` and configure:
 
-Register a second account using another email. From the first account, choose **Share** on a document and enter the second account's email. Sign in as that user to find the document under **Shared With Me**. Viewer access is read-only; editor access can change the title and content.
+```env
+PORT=5000
+NODE_ENV=development
+DB_HOST=localhost
+DB_PORT=3306
+DB_USERNAME=root
+DB_PASSWORD=your_password
+DB_NAME=collabdocs
+JWT_SECRET=your_private_secret
+FRONTEND_URL=http://localhost:5173
+```
 
-## Scope and limitations
+Start the backend:
 
-- File import supports TXT, MD, and DOCX and is limited to 5 MB.
-- Sharing is limited to registered users and viewer/editor permissions.
-- Editing saves after a short debounce or with the **Save** button. This is persistence, not simultaneous real-time collaboration.
-- Password recovery, production migration files, deployment, and a walkthrough recording are not included yet.
+```bash
+npm run dev
+```
 
-See [ARCHITECTURE.md](ARCHITECTURE.md) and [AI_WORKFLOW.md](AI_WORKFLOW.md) for implementation notes.
+Backend runs at `http://localhost:5000`.
+
+### 3. Setup Frontend
+
+Open another terminal:
+
+```bash
+cd frontend
+npm install
+```
+
+Create a `.env` file:
+
+```env
+VITE_API_URL=http://localhost:5000
+```
+
+Start the frontend:
+
+```bash
+npm run dev
+```
+
+Open `http://localhost:5173` in your browser and register an account.
+
+## Document Sharing Walkthrough
+
+1. Register two separate user accounts with different email addresses.
+2. Sign in using the first account.
+3. Create a document and select **Share**.
+4. Enter the second user's registered email address.
+5. Choose Viewer or Editor permission.
+6. Sign in using the second account.
+7. Open the document under **Shared With Me**.
+
+Viewers can read documents, while editors can modify document titles and content.
+
+## Testing and Build
+
+Backend:
+
+```bash
+npm test
+npm run build
+```
+
+Frontend:
+
+```bash
+npm run build
+```
+
+## Architecture and Development Notes
+
+- [Architecture Documentation](ARCHITECTURE.md)
+- [AI Workflow Documentation](AI_WORKFLOW.md)
+
+## Scope and Limitations
+
+- File import supports TXT, MD, and DOCX files up to 5 MB.
+- Sharing is available only to registered users.
+- Documents support Viewer and Editor permissions.
+- Saving uses automatic debounce and manual save functionality.
+- The application supports persistent document storage but does not currently provide simultaneous real-time collaborative editing.
+
+## Author
+
+**Bhumika Gupta**
+
+Full Stack Developer
+
+[GitHub](https://github.com/MeBhumika)
